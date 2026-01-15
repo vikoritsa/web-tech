@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦВЕТОЧНАЯ ЛАВКА - О нас</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">ЦВЕТОЧНАЯ ЛАВКА</div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html">Корзина <span class="cart-count">0</span></a></li>
+                        <li><a href="delivery.html">Доставка и оплата</a></li>
+                        <li><a href="about.html" class="active">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="burger-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Страница "О нас" -->
+    <section class="about-page">
+        <div class="container">
+            <div class="about-header">
+                <h1>О нашей компании</h1>
+                <p>ЦВЕТОЧНАЯ ЛАВКА — цветы для любого случая</p>
+            </div>
+            
+            <div class="about-content">
+                <!-- Основная информация -->
+                <div class="about-section">
+                    <h2><i class="fas fa-info-circle"></i> О нас</h2>
+                    <div class="about-text">
+                        <p>Мы работаем для Вас с 2016 года. За это время мы завоевали любовь и доверие тысяч клиентов в Новосибирске и области.</p>
+                        
+                        <p>Наша команда флористов обладает богатыми знаниями и многолетним опытом. Мы тщательно отбираем только самые свежие цветы у проверенных поставщиков, чтобы создавать уникальные и стильные букеты.</p>
+                        
+                        <p>Мы уверены, что наши цветы станут прекрасным подарком для любимых, друзей и коллег, помогут выразить чувства и украсят любой праздник.</p>
+                        
+                        <p>Наша миссия — дарить радость и создавать незабываемые моменты с помощью прекрасных цветочных композиций.</p>
+                    </div>
+                </div>
+                
+                <!-- Наши преимущества -->
+                <div class="about-section">
+                    <h2><i class="fas fa-star"></i> Почему выбирают нас</h2>
+                    
+                    <div class="advantages-grid">
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3>Свежие цветы</h3>
+                            <p>Мы работаем только со свежими цветами, которые доставляются ежедневно от проверенных поставщиков</p>
+                        </div>
+                        
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Опытные флористы</h3>
+                            <p>Наши флористы с многолетним опытом создают уникальные композиции для каждого клиента</p>
+                        </div>
+                        
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <h3>Быстрая доставка</h3>
+                            <p>Доставляем заказы вовремя в любую точку города. Бесплатная доставка при заказе от 2000 рублей</p>
+                        </div>
+                        
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Индивидуальный подход</h3>
+                            <p>Создаем букеты с учетом ваших пожеланий и предпочтений для любого события</p>
+                        </div>
+                    </div>
+                </div>
+                
+               
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ЦВЕТЫ ДЛЯ ЛЮБОГО СЛУЧАЯ</h4>
+                    <p>Наши флористы с радостью соберут Вам индивидуальный букет для любого случая, учитывая Ваши пожелания и предпочтения.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Режим работы:</h4>
+                    <p>с 8:00 до 22:00</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="#">Политика оказания услуг</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>г. Новосибирск, ул.Шукшина, 113</p>
+                    <p>flower@mail.ru</p>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦВЕТОЧНАЯ ЛАВКА. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация адаптивного меню
+            const burgerMenu = document.querySelector('.burger-menu');
+            const nav = document.querySelector('.nav ul');
+            
+            if (burgerMenu && nav) {
+                burgerMenu.addEventListener('click', function() {
+                    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

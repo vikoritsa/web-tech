@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦВЕТОЧНАЯ ЛАВКА - Корзина</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">ЦВЕТОЧНАЯ ЛАВКА</div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="cart.html" class="active">Корзина <span class="cart-count">0</span></a></li>
+                        <li><a href="delivery.html">Доставка и оплата</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="burger-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Страница корзины -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Ваша корзина</h1>
+                <p>Здесь вы можете просмотреть и отредактировать выбранные товары</p>
+            </div>
+            
+            <div class="cart-container">
+                <!-- Товары в корзине -->
+                <div class="cart-items">
+                    <div id="cart-items-container">
+                        <!-- Товары будут загружены через JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Итоговая информация -->
+                <div class="cart-summary">
+                    <h3>Итог заказа</h3>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Товары (0)</span>
+                        <span class="summary-value" id="items-total">0 руб</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Доставка</span>
+                        <span class="summary-value">Будет рассчитана позже</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Скидка</span>
+                        <span class="summary-value">0 руб</span>
+                    </div>
+                    
+                    <div class="summary-row summary-total">
+                        <span class="summary-label">Итого к оплате:</span>
+                        <span class="summary-value" id="cart-total">0 руб</span>
+                    </div>
+                    
+                    <div class="summary-note">
+                        <p><i class="fas fa-info-circle"></i> Доставка будет рассчитана на этапе оформления заказа в зависимости от адреса.</p>
+                    </div>
+                    
+                    <div class="cart-actions">
+                        <a href="checkout.html" class="btn" id="checkout-btn">Перейти к оформлению</a>
+                        <a href="catalog.html" class="btn btn-secondary">Продолжить покупки</a>
+                        <button class="btn btn-secondary" id="clear-cart-btn">Очистить корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ЦВЕТЫ ДЛЯ ЛЮБОГО СЛУЧАЯ</h4>
+                    <p>Наши флористы с радостью соберут Вам индивидуальный букет для любого случая, учитывая Ваши пожелания и предпочтения.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Режим работы:</h4>
+                    <p>с 8:00 до 22:00</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="#">Политика оказания услуг</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>г. Новосибирск, ул.Шукшина, 113</p>
+                    <p>flower@mail.ru</p>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ЦВЕТОЧНАЯ ЛАВКА. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Функция для отображения корзины
+        function renderCart() {
+            const cartContainer = document.getElementById('cart-items-container');
+            const itemsTotalElement = document.getElementById('items-total');
+            const cartTotalElement = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            if (!cartContainer) return;
+            
+            // Используем глобальный объект корзины из cart.js
+            if (typeof cart === 'undefined' || cart.items.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>Ваша корзина пуста</h3>
+                        <p>Добавьте товары из каталога, чтобы сделать заказ</p>
+                        <a href="catalog.html" class="btn">Перейти в каталог</a>
+                    </div>
+                `;
+                
+                if (itemsTotalElement) itemsTotalElement.textContent = '0 руб';
+                if (cartTotalElement) cartTotalElement.textContent = '0 руб';
+                if (checkoutBtn) checkoutBtn.style.opacity = '0.6';
+                
+                return;
+            }
+            
+            // Обновляем кнопку оформления
+            if (checkoutBtn) checkoutBtn.style.opacity = '1';
+            
+            // Считаем общее количество товаров
+            const totalItems = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Генерируем HTML для товаров в корзине
+            let cartHTML = '';
+            
+            cart.items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                
+                cartHTML += `
+                    <div class="cart-item" data-id="${item.id}">
+                        <div class="cart-item-image">
+                            <img src="images/bouquet-${item.id}.jpg" alt="${item.name}" 
+                                 onerror="this.src='images/default-bouquet.jpg'; this.onerror=null;">
+                        </div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-price">${item.price} руб/шт</p>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                        </div>
+                        <div class="cart-item-total">
+                            <span>${itemTotal} руб</span>
+                        </div>
+                        <div class="cart-item-remove">
+                            <button class="remove-btn" data-id="${item.id}">&times;</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartContainer.innerHTML = cartHTML;
+            
+            // Обновляем итоговые суммы
+            if (itemsTotalElement) {
+                itemsTotalElement.textContent = `${cart.total} руб`;
+            }
+            
+            if (cartTotalElement) {
+                cartTotalElement.textContent = `${cart.total} руб`;
+            }
+            
+            // Обновляем количество товаров в сводке
+            const summaryItemsElement = document.querySelector('.summary-row .summary-label');
+            if (summaryItemsElement) {
+                summaryItemsElement.textContent = `Товары (${totalItems})`;
+            }
+            
+            // Добавляем обработчики событий для кнопок
+            addCartEventListeners();
+        }
+        
+        // Добавление обработчиков событий для кнопок в корзине
+        function addCartEventListeners() {
+            // Кнопки увеличения/уменьшения количества
+            const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+            const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+            const removeButtons = document.querySelectorAll('.remove-btn');
+            const clearCartBtn = document.getElementById('clear-cart-btn');
+            
+            minusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const item = cart.items.find(item => item.id === productId);
+                    if (item) {
+                        cart.updateQuantity(productId, item.quantity - 1);
+                        renderCart();
+                    }
+                });
+            });
+            
+            plusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const item = cart.items.find(item => item.id === productId);
+                    if (item) {
+                        cart.updateQuantity(productId, item.quantity + 1);
+                        renderCart();
+                    }
+                });
+            });
+            
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    cart.removeItem(productId);
+                    renderCart();
+                });
+            });
+            
+            // Кнопка очистки корзины
+            if (clearCartBtn) {
+                clearCartBtn.addEventListener('click', function() {
+                    if (confirm('Вы уверены, что хотите очистить корзину?')) {
+                        cart.clearCart();
+                        renderCart();
+                    }
+                });
+            }
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ждем инициализации корзины из cart.js
+            setTimeout(() => {
+                renderCart();
+            }, 100);
+            
+            // Инициализация адаптивного меню
+            const burgerMenu = document.querySelector('.burger-menu');
+            const nav = document.querySelector('.nav ul');
+            
+            if (burgerMenu && nav) {
+                burgerMenu.addEventListener('click', function() {
+                    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

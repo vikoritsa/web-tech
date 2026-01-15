@@ -1,0 +1,143 @@
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal {
+    background-color: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    color: #333;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #eee;
+    background-color: #fafafa;
+}
+
+/* Стиль для вторичной кнопки ("Продолжить покупки") */
+.modal-footer .btn-secondary {
+    width: 140px;
+    height: 34px;
+    padding: 0;
+    font-size: 13px;
+    color: #666;
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Стиль для основной кнопки ("Перейти в корзину") */
+.modal-footer .btn-primary {
+    width: 140px; /* Такая же ширина как у первой кнопки */
+    height: 34px; /* Такая же высота */
+    padding: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    background-color: #ff6b35; /* Оранжевый/красный цвет для CTA */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: #f5f5f5;
+}
+
+.modal-footer .btn-primary:hover {
+    background-color: #e55a2b;
+}
+    <!-- Модальное окно для подтверждения добавления в корзину -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Товар добавлен в корзину</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Товар успешно добавлен в вашу корзину!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Продолжить покупки</button>
+                <a href="cart.html" class="btn">Перейти в корзину</a>
+            </div>
+        </div>
+    </div>
+// Инициализация модальных окон
+function initModals() {
+    // Модальное окно добавления в корзину уже инициализировано в cart.js
+    
+    // Закрытие модальных окон по клавише ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const openModals = document.querySelectorAll('.modal-overlay[style*="display: flex"]');
+            openModals.forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+    });
+}
+// Показать модальное окно при добавлении в корзину
+    showAddToCartModal() {
+        const modal = document.getElementById('cart-modal');
+        if (modal) {
+            modal.style.display = 'flex';
+            
+            // Закрытие модального окна
+            const closeButtons = document.querySelectorAll('.close-modal');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            });
+            
+            // Закрытие при клике на оверлей
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    },
